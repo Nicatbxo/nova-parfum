@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><meta name="description" content="NOVA PARFUM — ətir seç, səbətə əlavə et və WhatsApp-la sifariş ver.">
+<title>NOVA PARFUM | Ətir mağazası</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="container nav">
+  <a class="logo" href="#">NOVA <span>PARFUM</span></a>
+  <nav><a href="#catalog">Ətirlər</a><a href="#offers">Topdan təkliflər</a><a href="#contact">Əlaqə</a><a class="admin-link" href="admin.html">Admin</a></nav>
+  <button class="gold-btn" id="openCart">Səbət <b id="cartCount">0</b></button>
+</div></header>
+<main>
+<section class="hero"><div class="container hero-inner">
+ <div><p class="eyebrow">QOXUNLA FƏRQLƏN</p><h1>Öz tərzini<br><em>ətirinlə</em> tamamla.</h1>
+ <p class="hero-copy">404 çeşid arasından seç. 50 ml ətirlər — 13 AZN. 5 ədəd 50 AZN, 10 ədəd 95 AZN. Səbətdə endirim avtomatik hesablanır.</p>
+ <a class="gold-btn" href="#catalog">Ətirlərə bax</a></div>
+ <div class="hero-bottle"><div class="bottle"><small>NOVA<br>PARFUM</small></div></div>
+</div></section>
+<section class="container section" id="catalog">
+ <div class="section-title"><div><p class="eyebrow">KATALOQ</p><h2>Ətir kolleksiyası</h2></div><span id="productTotal" class="muted"></span></div>
+ <div class="filters"><input id="search" placeholder="404 ətir arasında axtar..." aria-label="Ətir axtar"><select id="category"><option value="all">Bütün növlər</option><option>Kişi</option><option>Qadın</option><option>Uniseks</option></select><select id="sort"><option value="default">Sıralama</option><option value="low">Ucuzdan bahaya</option><option value="high">Bahadan ucuza</option></select></div>
+ <div id="products" class="products"><div class="empty">Məhsullar yüklənir...</div></div>
+</section>
+<section class="container section" id="offers"><p class="eyebrow">TOPDAN SATIŞ</p><h2>Topdan təkliflər</h2>
+ <div class="offer-grid"><article class="offer"><p>5 ədəd ətir</p><strong>50 AZN</strong><small>50 ml-lik 5 ətir üçün kampaniya təklifi</small><button class="outline-btn" data-pack="5">Səbətə əlavə et</button></article>
+ <article class="offer"><p>10 ədəd ətir</p><strong>95 AZN</strong><small>50 ml-lik 10 ətir üçün kampaniya təklifi</small><button class="outline-btn" data-pack="10">Sifarişə başla</button></article></div>
+ <p class="muted note">Qiymətlər: 1 ədəd 13 AZN · 5 ədəd 50 AZN · 10 ədəd 95 AZN. Səbətdə paket qiyməti avtomatik hesablanır. Kataloq təchizatçı siyahısıdır; hər çeşidin mövcudluğu sifarişdən əvvəl təsdiqlənir.</p>
+</section>
+<section class="container section" id="contact"><div class="contact-box"><div><p class="eyebrow">ƏLAQƏ</p><h2>NOVA PARFUM</h2><p>Sifariş və suallar üçün WhatsApp vasitəsilə əlaqə saxla.</p></div><a class="whatsapp-btn" href="https://wa.me/994771756163" target="_blank" rel="noopener">WhatsApp-da yaz</a></div></section>
+</main>
+<footer><div class="container foot"><span>© <span id="year"></span> NOVA PARFUM</span><span>WhatsApp: +994 77 175 61 63</span></div></footer>
+<button class="float-wa" id="quickWA" aria-label="WhatsApp">WhatsApp</button>
+<div class="drawer-backdrop" id="backdrop"></div><aside class="drawer" id="drawer" aria-label="Səbət">
+ <div class="drawer-head"><h2>Səbətim</h2><button id="closeCart" class="x-btn">✕</button></div>
+ <div id="cartItems"></div><div class="cart-total"><span>Cəmi</span><b id="cartTotal">0 AZN</b></div><p id="packageBreakdown" class="package-note">Paket endirimi avtomatik hesablanır.</p><div class="pack-shortcuts"><button type="button" id="quickPack5" class="outline-btn" hidden>+1 ətir — 5-li paket 50 AZN</button><button type="button" id="quickPack10" class="outline-btn" hidden>+1 ətir — 10-luq paket 95 AZN</button></div><div class="custom-add"><label for="customPerfume">Siyahıda olmayan ətir</label><div class="custom-row"><input id="customPerfume" placeholder="Ətirin adını yaz"><button type="button" id="addCustom" class="outline-btn">Əlavə et</button></div></div>
+ <form id="orderForm"><h3>Sifariş məlumatları</h3><input name="name" placeholder="Adınız" required><input name="phone" placeholder="Əlaqə nömrəniz" required><label for="delivery">Təhvil / çatdırılma</label><select name="delivery" id="delivery"><option>Şamaxı daxili — görüş/təhvil</option><option>Rayonlara çatdırılma — şərtlər dəqiqləşdirilsin</option><option>Digər — razılaşdırılsın</option></select><label for="payment">Ödəniş üsulu</label><select name="payment" id="payment"><option>Nağd</option><option>Karta köçürmə (əvvəlcədən razılaşdırılsın)</option><option>Təhvil zamanı — razılaşdırılsın</option></select><textarea name="address" placeholder="Ünvan / əlavə qeyd"></textarea><input name="helper" placeholder="Satış köməkçisi kodu/adı (varsa)"><button class="gold-btn full" type="submit">WhatsApp-la sifariş et</button></form>
+ <div id="lastOrderPanel" class="last-order" hidden><b>Son sifariş yadda saxlanıldı</b><pre id="lastOrderText"></pre><button type="button" id="copyLastOrder" class="outline-btn">Mətni kopyala</button></div><button type="button" id="showLastOrder" class="text-btn">Son sifarişə bax</button><div id="waFallback" hidden><p class="tiny">WhatsApp açılmadısa, sifariş mətnini kopyala:</p><textarea id="orderMessage" readonly></textarea></div><p class="tiny">Sifariş WhatsApp-da açılır. Göndərmək üçün WhatsApp-da “Göndər” düyməsini basın. Çatdırılma və ödəniş detalları təsdiq üçün razılaşdırılır.</p>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="catalog.js"></script><script src="app.js"></script>
+</body></html>
