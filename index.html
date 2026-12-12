@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA PARFUM — 50 ml Ətir Satışı və Tərəfdaşlıq Platforması</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-row">
+      <div class="brand">
+        <div class="brand-mark">NP</div>
+        <div>
+          <div class="brand-title">NOVA PARFUM</div>
+          <div class="brand-sub">50 ml Flakon • 50% Yağ + 50% Su • Tərəfdaşlıq: 2 AZN / məhsul</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="toggleCatalogBtn" class="btn btn-gold" type="button">
+          Ətir kataloqunu aç (<span id="catalogCount">12</span>)
+        </button>
+        <button id="jumpPartnerBtn" class="btn btn-dark" type="button">
+          Əməkdaşlıq (2 AZN)
+        </button>
+        <button id="openCartBtn" class="btn btn-outline" type="button">
+          Səbət (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- Kompakt əsas blok (tam səhifəni doldurmur) -->
+    <section class="summary-banner" aria-label="Əsas məlumat">
+      <div class="summary-copy">
+        <span class="badge">Rəsmi 50 ml ətir satışı və tərəfdaşlıq sistemi</span>
+        <h1>İlk təəssürat qoxuyla başlayır.</h1>
+        <p>
+          50 ml həcmli flakonlar, <strong>50% ətir yağı + 50% ətir suyu</strong> tərkibi,
+          hər satışdan tərəfdaşa <strong>2 AZN</strong> komissiya və istədiyiniz zaman açılan kataloq.
+        </p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <strong>50 ml</strong>
+          <span>Flakon həcmi</span>
+        </div>
+        <div class="metric-card">
+          <strong>50% / 50%</strong>
+          <span>Yağ və ətir suyu</span>
+        </div>
+        <div class="metric-card">
+          <strong>2 AZN</strong>
+          <span>Məhsul başı pay</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Əməkdaşlıq və tərəfdaşlıq bölməsi -->
+    <section id="partnerSection" class="card-block" aria-label="Əməkdaşlıq və tərəfdaşlıq">
+      <div class="block-head">
+        <div>
+          <h2>Əməkdaşlıq və Tərəfdaşlıq Qaydaları</h2>
+          <p class="muted">Satış paylaşımı, tərəfdaş kodu, komissiya hesabı və çıxarış şərtləri.</p>
+        </div>
+        <span class="badge-gold">Komissiya: 2 AZN / ədəd</span>
+      </div>
+
+      <div class="terms-grid">
+        <div class="term-item">
+          <h3>1. Qazanc Hesabı</h3>
+          <p>Hər satılan <strong>50 ml</strong> ətir üçün tərəfdaşa <strong>2 AZN</strong> komissiya hesablanır.</p>
+        </div>
+        <div class="term-item">
+          <h3>2. Çıxarış Limiti</h3>
+          <p>Balansda minimum <strong>10 AZN</strong> toplandıqda çıxarış sorğusu göndərmək mümkündür.</p>
+        </div>
+        <div class="term-item">
+          <h3>3. Sifariş İzləmə</h3>
+          <p>Aktiv tərəfdaş kodu hər sifarişə əlavə olunur və komissiyanı avtomatik hesablayır.</p>
+        </div>
+      </div>
+
+      <div class="partner-setup">
+        <div class="partner-inputs">
+          <div>
+            <label for="partnerNameInput">Tərəfdaş adı / hesab</label>
+            <input id="partnerNameInput" type="text" placeholder="Məs: Nicat (@memmedli_nicat_085)" />
+          </div>
+          <div>
+            <label for="partnerCodeInput">Tərəfdaş kodu</label>
+            <input id="partnerCodeInput" type="text" placeholder="Məs: NOVA-2AZN" />
+          </div>
+          <div>
+            <button id="savePartnerBtn" class="btn btn-gold" type="button">Kodu yadda saxla</button>
+          </div>
+        </div>
+        <div id="partnerStatus" class="partner-status">Tərəfdaş kodu hələ aktiv edilməyib.</div>
+      </div>
+    </section>
+
+    <!-- Düyməyə basıldıqda açılan ətir kataloqu -->
+    <section id="catalogSection" class="card-block hidden" aria-label="Ətir kataloqu">
+      <div class="block-head">
+        <div>
+          <h2>Ətir Kataloqu (50 ml)</h2>
+          <p class="muted">Kateqoriya seçin və ya açar sözlə axtarıb məhsulu səbətə əlavə edin.</p>
+        </div>
+        <button id="closeCatalogBtn" class="btn btn-dark" type="button">Kataloqu gizlət</button>
+      </div>
+
+      <div class="catalog-controls">
+        <input id="searchInput" type="search" placeholder="Ətir adı, brend, notlar və ya istifadə vaxtı üzrə axtar..." />
+        <div id="categoryFilterBar" class="filter-chips">
+          <button class="chip active" data-category="Hamısı" type="button">Hamısı</button>
+          <button class="chip" data-category="Şirin / Axşam" type="button">Şirin / Axşam</button>
+          <button class="chip" data-category="Şərq / Ədviyyatlı" type="button">Şərq / Ədviyyatlı</button>
+          <button class="chip" data-category="Oduncaqlı / Ədviyyatlı" type="button">Oduncaqlı / Ədviyyatlı</button>
+          <button class="chip" data-category="Təravətli / Oduncaqlı" type="button">Təravətli / Oduncaqlı</button>
+        </div>
+      </div>
+
+      <div id="perfumeCardsGrid" class="perfumes-grid"></div>
+    </section>
+
+    <!-- Sifarişlər və tərəfdaş komissiya hesabatı -->
+    <section class="card-block" aria-label="Sifariş və komissiya hesabatı">
+      <div class="block-head">
+        <div>
+          <h2>Sifarişlər və Tərəfdaş Qazancı</h2>
+          <p class="muted">Yaradılan sifarişlərin siyahısı və ümumi tərəfdaş komissiyası.</p>
+        </div>
+        <div class="summary-pill-group">
+          <span class="stat-pill">Ümumi satış: <strong id="totalSalesAmount">0 AZN</strong></span>
+          <span class="stat-pill">Ümumi komissiya: <strong id="totalCommissionAmount">0 AZN</strong></span>
+          <button id="clearHistoryBtn" class="btn btn-dark btn-sm" type="button">Siyahını sil</button>
+        </div>
+      </div>
+
+      <div id="ordersContainer" class="orders-stack"></div>
+    </section>
+  </main>
+
+  <!-- Səbət və sifariş rəsmiləşdirmə paneli -->
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Səbət">
+    <div id="cartBackdrop" class="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-top">
+        <h3>Səbət və Sifariş</h3>
+        <button id="closeCartBtn" class="icon-close" type="button" aria-label="Bağla">✕</button>
+      </div>
+
+      <div id="cartList" class="drawer-body"></div>
+
+      <form id="orderCheckoutForm" class="drawer-bottom">
+        <div class="totals-box">
+          <div class="total-line">
+            <span>Məhsul sayı:</span>
+            <strong id="drawerQty">0 ədəd</strong>
+          </div>
+          <div class="total-line">
+            <span>Tərəfdaş payı (2 AZN / ədəd):</span>
+            <strong id="drawerCommission">0 AZN</strong>
+          </div>
+          <div class="total-line grand">
+            <span>Cəmi məbləğ:</span>
+            <strong id="drawerTotal">0 AZN</strong>
+          </div>
+        </div>
+
+        <input id="customerFullName" type="text" placeholder="Müştərinin adı və soyadı" required />
+        <input id="customerPhoneNum" type="tel" placeholder="Telefon / WhatsApp (məs: +994 50 ...)" required />
+        <input id="customerAddressText" type="text" placeholder="Şəhər / rayon və ünvan" required />
+
+        <button class="btn btn-gold btn-full" type="submit">Sifarişi rəsmiləşdir</button>
+        <div id="orderStatusText" class="order-status"></div>
+      </form>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

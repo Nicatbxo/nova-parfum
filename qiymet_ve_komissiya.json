@@ -1,0 +1,187 @@
+{
+  "platform": "NOVA PARFUM",
+  "volume_ml": 50,
+  "formula": "50% ətir yağı + 50% ətir suyu",
+  "commission_per_unit_azn": 2,
+  "min_withdrawal_azn": 10,
+  "catalog_items": [
+    {
+      "id": 1,
+      "name": "9PM Rebel",
+      "brand": "Afnan",
+      "category": "Şirin / Axşam",
+      "price": 28,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Alma, darçın, vanil, kəhrəba",
+      "occasion": "Axşam görüşləri və gəzintilər",
+      "longevity": "8–12 saat",
+      "inStock": true
+    },
+    {
+      "id": 2,
+      "name": "9PM",
+      "brand": "Afnan",
+      "category": "Şirin / Axşam",
+      "price": 26,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Alma, lavanda, vanil, tonka lobyası",
+      "occasion": "Gecə və axşam saatları",
+      "longevity": "7–10 saat",
+      "inStock": true
+    },
+    {
+      "id": 3,
+      "name": "Khamrah",
+      "brand": "Lattafa",
+      "category": "Şərq / Ədviyyatlı",
+      "price": 29,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Xurma, darçın, pralin, vanil",
+      "occasion": "Payız-qış, xüsusi axşamlar",
+      "longevity": "10+ saat",
+      "inStock": true
+    },
+    {
+      "id": 4,
+      "name": "Sauvage Elixir",
+      "brand": "Dior Style",
+      "category": "Oduncaqlı / Ədviyyatlı",
+      "price": 32,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Hil, darçın, lavanda, səndəl ağacı",
+      "occasion": "İş mühiti, rəsmi və axşam görüşləri",
+      "longevity": "10–12 saat",
+      "inStock": true
+    },
+    {
+      "id": 5,
+      "name": "Bleu Intense",
+      "brand": "Chanel Style",
+      "category": "Təravətli / Oduncaqlı",
+      "price": 27,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Qreypfrut, nanə, sidr, vetiver",
+      "occasion": "Gündəlik, ofis və aktiv günlər",
+      "longevity": "6–8 saat",
+      "inStock": true
+    },
+    {
+      "id": 6,
+      "name": "Baccarat Rouge 540",
+      "brand": "MFK Style",
+      "category": "Şirin / Axşam",
+      "price": 34,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Zəfəran, kəhrəba ağacı, küknar qətranı",
+      "occasion": "Xüsusi dəvətlər və axşamlar",
+      "longevity": "10+ saat",
+      "inStock": true
+    },
+    {
+      "id": 7,
+      "name": "Aventus",
+      "brand": "Creed Style",
+      "category": "Təravətli / Oduncaqlı",
+      "price": 30,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Ananas, berqamot, ağcaqayın tüstüsü, müşk",
+      "occasion": "Gündəlik, biznes və səfərlər",
+      "longevity": "7–9 saat",
+      "inStock": true
+    },
+    {
+      "id": 8,
+      "name": "Oud for Greatness",
+      "brand": "Initio Style",
+      "category": "Şərq / Ədviyyatlı",
+      "price": 33,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Ud ağacı, zəfəran, lavanda, müşk",
+      "occasion": "Axşam və xüsusi tədbirlər",
+      "longevity": "10+ saat",
+      "inStock": true
+    },
+    {
+      "id": 9,
+      "name": "Stronger With You Intensely",
+      "brand": "Armani Style",
+      "category": "Şirin / Axşam",
+      "price": 29,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Çəhrayı istiot, adaçayı, vanil, kəhrəba",
+      "occasion": "Axşam və sərin havalar",
+      "longevity": "8–10 saat",
+      "inStock": true
+    },
+    {
+      "id": 10,
+      "name": "Eros Flame",
+      "brand": "Versace Style",
+      "category": "Oduncaqlı / Ədviyyatlı",
+      "price": 27,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Mandarin, qara istiot, rozmarin, vanil",
+      "occasion": "Gündüz və axşam keçidləri",
+      "longevity": "7–9 saat",
+      "inStock": true
+    },
+    {
+      "id": 11,
+      "name": "Acqua di Giò Profumo",
+      "brand": "Armani Style",
+      "category": "Təravətli / Oduncaqlı",
+      "price": 28,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Berqamot, dəniz notları, buxur, paçuli",
+      "occasion": "Gündəlik, təmiz və dərin aura",
+      "longevity": "7–9 saat",
+      "inStock": true
+    },
+    {
+      "id": 12,
+      "name": "Ombré Leather",
+      "brand": "Tom Ford Style",
+      "category": "Şərq / Ədviyyatlı",
+      "price": 32,
+      "volume": "50 ml",
+      "concentration": "50% ətir yağı + 50% ətir suyu",
+      "notes": "Hil, qara dəri, yasəmən, kəhrəba",
+      "occasion": "Axşam, payız-qış, xarakterli stil",
+      "longevity": "9–11 saat",
+      "inStock": true
+    }
+  ],
+  "calculation_examples": [
+    {
+      "units": 1,
+      "commission_azn": 2,
+      "meets_min_withdrawal": false
+    },
+    {
+      "units": 3,
+      "commission_azn": 6,
+      "meets_min_withdrawal": false
+    },
+    {
+      "units": 5,
+      "commission_azn": 10,
+      "meets_min_withdrawal": true
+    },
+    {
+      "units": 10,
+      "commission_azn": 20,
+      "meets_min_withdrawal": true
+    }
+  ]
+}
