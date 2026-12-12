@@ -1,34 +1,73 @@
+(() => {
+"use strict";
 const cfg=window.NOVA_CONFIG||{};
-const WA=cfg.WHATSAPP_NUMBER||'994771756163';
-const demoProducts=window.NOVA_CATALOG||[];
-let products=[...demoProducts],cart=JSON.parse(localStorage.getItem('nova_parfum_cart_v1')||'[]'),supabase=null;
+const WA=String(cfg.whatsappNumber||"994771756163").replace(/\D/g,"");
+const catalog=Array.isArray(window.NOVA_CATALOG)?window.NOVA_CATALOG:[];
 const $=s=>document.querySelector(s);
-const money=n=>`${Number(n).toFixed(2).replace(/\.00$/,'')} AZN`;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY&&window.supabase) supabase=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-function packagePrice(qty){const tens=Math.floor(qty/10),rest=qty%10,fives=Math.floor(rest/5),singles=rest%5;return tens*95+fives*50+singles*13;}
-function packageLabel(qty){let parts=[];if(Math.floor(qty/10))parts.push(`${Math.floor(qty/10)} × 10-luq`);if(Math.floor(qty%10/5))parts.push(`${Math.floor(qty%10/5)} × 5-li`);if(qty%5)parts.push(`${qty%5} tək`);return parts.join(' + ')||'Səbət boşdur';}
-function countItems(){return cart.reduce((s,x)=>s+x.qty,0)}
-function saveCart(){localStorage.setItem('nova_parfum_cart_v1',JSON.stringify(cart));$('#cartCount').textContent=countItems();renderCart();}
-function drawProducts(){let list=products.filter(p=>p.active!==false);const q=$('#search').value.toLocaleLowerCase('az'),cat=$('#category').value,sort=$('#sort').value;list=list.filter(p=>p.name.toLocaleLowerCase('az').includes(q)&&(cat==='all'||p.category===cat||p.category==='Hamısı'));if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);$('#productTotal').textContent=`${list.length} ətir`;$('#products').innerHTML=list.length?list.map(p=>`<article class="product"><div class="prod-art"><div class="mini"></div>${p.top?'<span class="top-tag">TOP</span>':''}</div><div class="prod-info"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.category==='Hamısı'?'Kateqoriya dəqiqləşdirilir':p.category)} · 50 ml</div><div class="prod-price">13 AZN</div><button class="gold-btn" onclick="addToCart('${p.id}')">Səbətə əlavə et</button></div></article>`).join(''):'<div class="empty">Axtarışa uyğun ətir tapılmadı.</div>';}
-window.addToCart=id=>{const p=products.find(x=>x.id===id);if(!p)return;const row=cart.find(x=>x.id===id);row?row.qty++:cart.push({id:p.id,name:p.name,price:13,qty:1});saveCart();openCart();};
-window.changeQty=(id,d)=>{const x=cart.find(y=>y.id===id);if(!x)return;x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);saveCart();};
-function renderCart(){const el=$('#cartItems');if(!el)return;el.innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${esc(x.name)}</b><small>50 ml · ${x.qty} ədəd</small></div><div class="qty"><button type="button" onclick="changeQty('${esc(x.id)}',-1)">−</button>${x.qty}<button type="button" onclick="changeQty('${esc(x.id)}',1)">+</button></div></div>`).join(''):'<div class="empty">Səbət boşdur. Kataloqdan ətir seç və ya adını özün əlavə et.</div>';
-const qty=countItems(),total=packagePrice(qty);$('#cartTotal').textContent=money(total);$('#packageBreakdown').textContent=qty?`${qty} ədəd: ${packageLabel(qty)} — ${money(total)}`:'Paket endirimi avtomatik hesablanır.';
-$('#quickPack5').hidden=qty!==4;$('#quickPack10').hidden=qty!==9;}
-function addCustom(){const input=$('#customPerfume'),name=input.value.trim();if(!name){input.focus();return;}const id='custom_'+Date.now();cart.push({id,name,price:13,qty:1,custom:true});input.value='';saveCart();}
-function openCart(){$('#drawer').classList.add('open');$('#backdrop').classList.add('open');}function closeCart(){$('#drawer').classList.remove('open');$('#backdrop').classList.remove('open');}
-$('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#backdrop').onclick=closeCart;$('#search').oninput=drawProducts;$('#category').onchange=drawProducts;$('#sort').onchange=drawProducts;
-$('#addCustom').onclick=addCustom;$('#customPerfume').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustom();}});
-$('#quickPack5').onclick=()=>{$('#customPerfume').placeholder='5-ci ətirin adını yaz';$('#customPerfume').focus();};
-$('#quickPack10').onclick=()=>{$('#customPerfume').placeholder='10-cu ətirin adını yaz';$('#customPerfume').focus();};
-document.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{const n=Number(b.dataset.pack);$('#catalog').scrollIntoView({behavior:'smooth'});openCart();$('#customPerfume').placeholder=`${n} ətir seçin və ya adını yazın`;});
-function saveLastOrder(msg){localStorage.setItem('nova_parfum_last_order',msg);$('#lastOrderText').textContent=msg;$('#lastOrderPanel').hidden=false;}
-$('#showLastOrder').onclick=()=>{const msg=localStorage.getItem('nova_parfum_last_order');if(!msg){alert('Hələ yadda saxlanmış sifariş yoxdur.');return;}$('#lastOrderText').textContent=msg;$('#lastOrderPanel').hidden=false;};
-$('#copyLastOrder').onclick=async()=>{const msg=localStorage.getItem('nova_parfum_last_order')||'';try{await navigator.clipboard.writeText(msg);$('#copyLastOrder').textContent='Kopyalandı';}catch(e){$('#lastOrderText').textContent=msg;}};
-$('#orderForm').onsubmit=e=>{e.preventDefault();if(!cart.length){alert('Əvvəlcə səbətə ətir əlavə edin.');return;}const f=new FormData(e.target),name=f.get('name').trim(),phone=f.get('phone').trim(),address=f.get('address').trim(),delivery=f.get('delivery'),payment=f.get('payment'),helper=f.get('helper').trim();const lines=cart.map((x,i)=>`${i+1}. ${x.name} — ${x.qty} ədəd`).join('\n');const qty=countItems(),total=packagePrice(qty);const msg=`Salam, NOVA PARFUM-dan sifariş vermək istəyirəm.\n\n${lines}\n\nMəhsul sayı: ${qty}\nPaket hesabı: ${packageLabel(qty)}\nYekun məbləğ: ${money(total)}\n\nAd: ${name}\nƏlaqə: ${phone}\nTəhvil/çatdırılma: ${delivery}\nÖdəniş: ${payment}\nÜnvan/qeyd: ${address||'Qeyd edilməyib'}\nSatış köməkçisi: ${helper||'Yoxdur'}`;saveLastOrder(msg);const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;const w=window.open(url,'_blank');if(!w){$('#waFallback').hidden=false;$('#orderMessage').value=msg;} };
-$('#quickWA').onclick=()=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent('Salam, NOVA PARFUM haqqında məlumat almaq istəyirəm.')}`,'_blank','noopener');
-$('#year').textContent=new Date().getFullYear();saveCart();drawProducts();
-async function loadLive(){if(!supabase)return;const {data,error}=await supabase.from('products').select('*').eq('active',true).order('created_at',{ascending:false});if(!error&&data?.length){const merged=new Map(products.map(p=>[p.name.toLocaleLowerCase('az'),p]));for(const p of data)merged.set(p.name.toLocaleLowerCase('az'),{...p,price:13});products=[...merged.values()];drawProducts();}}
-async function trackVisit(){if(!supabase)return;let sid=sessionStorage.getItem('nova_sid');if(!sid){sid=crypto.randomUUID();sessionStorage.setItem('nova_sid',sid);}await supabase.from('visitors').upsert({session_id:sid,last_seen:new Date().toISOString()},{onConflict:'session_id'});}
-loadLive();trackVisit();
+const money=n=>`${Math.round(n*100)/100} AZN`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const storageKey="nova_parfum_v5_cart";
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem(storageKey)||"[]");if(!Array.isArray(cart))cart=[];}catch{cart=[];}
+let visibleLimit=24;
+const byId=id=>catalog.find(p=>p.id===id);
+function qty(){return cart.reduce((n,p)=>n+p.qty,0);}
+function priceFor(n){return Math.floor(n/10)*95+Math.floor((n%10)/5)*50+(n%5)*13;}
+function priceLabel(n){if(!n)return "—";const a=[];if(Math.floor(n/10))a.push(`${Math.floor(n/10)} × 10-luq paket`);if(Math.floor((n%10)/5))a.push(`${Math.floor((n%10)/5)} × 5-li paket`);if(n%5)a.push(`${n%5} × tək`);return a.join(" + ");}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200);}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(cart));}catch{}renderCart();}
+function drawProducts(reset=true){
+ if(reset)visibleLimit=24;
+ const q=$("#search").value.trim().toLocaleLowerCase("az"),cat=$("#category").value,sort=$("#sort").value;
+ let list=catalog.filter(p=>(p.name||"").toLocaleLowerCase("az").includes(q)&&(cat==="all"||p.category===cat));
+ if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name,"az"));
+ if(sort==="za")list.sort((a,b)=>b.name.localeCompare(a.name,"az"));
+ $("#productTotal").textContent=`${list.length} çeşid`;
+ $("#resultText").textContent=`${Math.min(visibleLimit,list.length)} / ${list.length} ətir göstərilir`;
+ $("#products").innerHTML=list.length?list.slice(0,visibleLimit).map(p=>`<article class="product"><div class="product-art"><div class="mini-bottle"></div>${p.top?'<span class="product-tag">SEÇİLMİŞ</span>':""}</div><div class="product-info"><h3>${esc(p.name)}</h3><div class="product-meta">${esc(p.category==="Hamısı"?"Növü dəqiqləşdirilməyib":p.category)} · 50 ml</div><div class="product-bottom"><strong class="product-price">13 AZN</strong><button class="add-btn" data-add="${esc(p.id)}">+ Səbətə</button></div></div></article>`).join(""):'<div class="empty">Axtarışa uyğun ətir tapılmadı. Adını özün əlavə edə bilərsən.</div>';
+ $("#loadMore").hidden=visibleLimit>=list.length;
+}
+function add(id){const p=byId(id);if(!p)return;const row=cart.find(x=>x.id===id);if(row)row.qty++;else cart.push({id,name:p.name,qty:1});persist();toast("Ətir səbətə əlavə edildi.");}
+function change(id,d){const row=cart.find(x=>x.id===id);if(!row)return;row.qty+=d;if(row.qty<=0)cart=cart.filter(x=>x.id!==id);persist();}
+function renderCart(){
+ const count=qty(),total=priceFor(count);
+ $("#cartCount").textContent=count;$("#drawerCount").textContent=count;$("#itemCount").textContent=count;
+ $("#cartTotal").textContent=money(total);$("#packageLabel").textContent=priceLabel(count);
+ $("#cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${esc(x.name)}</b><small>50 ml · ${x.qty} ədəd</small></div><div class="qty"><button data-change="${esc(x.id)}" data-delta="-1" aria-label="Azalt">−</button><span>${x.qty}</span><button data-change="${esc(x.id)}" data-delta="1" aria-label="Artır">+</button></div></div>`).join(""):'<div class="empty">Səbət boşdur. Kataloqdan ətir seç.</div>';
+ $("#checkoutSummary").textContent=`${count} ədəd · ${priceLabel(count)} · Yekun: ${money(total)}`;
+}
+function openCart(){$("#drawer").classList.add("open");$("#overlay").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+function closeCart(){$("#drawer").classList.remove("open");$("#overlay").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");document.body.style.overflow="";}
+function openCheckout(){if(!cart.length){toast("Əvvəlcə səbətə ətir əlavə et.");return;}$("#checkoutSummary").textContent=`${qty()} ədəd · ${priceLabel(qty())} · Yekun: ${money(priceFor(qty()))}`;$("#checkoutModal").classList.add("open");}
+function closeCheckout(){$("#checkoutModal").classList.remove("open");}
+function buildMessage(data){
+ const lines=cart.map((x,i)=>`${i+1}. ${x.name} — ${x.qty} ədəd`).join("\n");
+ return `Salam, NOVA PARFUM! Sifariş vermək istəyirəm.\n\n${lines}\n\nMəhsul sayı: ${qty()}\nPaket hesabı: ${priceLabel(qty())}\nYekun məbləğ: ${money(priceFor(qty()))}\n\nAd və soyad: ${data.name}\nTelefon: ${data.phone}\nTəhvil üsulu: ${data.delivery}\nÖdəniş: ${data.payment||"Razılaşdırılsın"}\nÜnvan/qeyd: ${data.address||"Qeyd edilməyib"}\nSatış köməkçisi: ${data.helper||"Yoxdur"}\n\nQeyd: Xahiş edirəm, ətirlərin mövcudluğunu və çatdırılma şərtlərini təsdiqləyin.`;
+}
+$("#products").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b)add(b.dataset.add);});
+$("#cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-change]");if(b)change(b.dataset.change,Number(b.dataset.delta));});
+$("#search").addEventListener("input",()=>drawProducts());
+$("#category").addEventListener("change",()=>drawProducts());
+$("#sort").addEventListener("change",()=>drawProducts());
+$("#loadMore").addEventListener("click",()=>{visibleLimit+=24;drawProducts(false);});
+$("#cartOpen").addEventListener("click",openCart);$("#cartClose").addEventListener("click",closeCart);$("#overlay").addEventListener("click",closeCart);
+$("#checkoutStart").addEventListener("click",()=>{if(!cart.length){toast("Səbət boşdur.");return;}closeCart();openCheckout();});
+$("#checkoutClose").addEventListener("click",closeCheckout);
+$("#checkoutModal").addEventListener("click",e=>{if(e.target===$("#checkoutModal"))closeCheckout();});
+$("#addCustom").addEventListener("click",()=>{const input=$("#customPerfume"),name=input.value.trim();if(!name){input.focus();return;}const id="custom-"+Date.now();cart.push({id,name,qty:1});input.value="";persist();toast("Ətir sifariş qeydinə əlavə edildi.");});
+$("#customPerfume").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#addCustom").click();}});
+document.querySelectorAll("[data-pack]").forEach(b=>b.addEventListener("click",()=>{closeCheckout();openCart();document.querySelector("#catalog").scrollIntoView({behavior:"smooth"});toast(`${b.dataset.pack}-li paket üçün səbətə ətir seç.`);}));
+$("#orderForm").addEventListener("submit",e=>{
+ e.preventDefault();if(!cart.length){toast("Səbət boşdur.");closeCheckout();return;}
+ const fd=new FormData(e.currentTarget),data=Object.fromEntries(fd.entries());
+ const message=buildMessage(data);
+ try{localStorage.setItem("nova_parfum_last_order",message);}catch{}
+ const url=`https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
+ const win=window.open(url,"_blank");
+ if(!win)location.href=url;
+});
+$("#contactWhatsApp").href=`https://wa.me/${WA}?text=${encodeURIComponent("Salam, NOVA PARFUM haqqında məlumat almaq istəyirəm.")}`;
+$("#year").textContent=new Date().getFullYear();
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeCheckout();}});
+renderCart();drawProducts();
+})();

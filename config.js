@@ -1,7 +1,6 @@
-// Supabase layihəsi qurulduqdan sonra bu iki dəyəri əlavə et.
-// Bu dəyərlər olmadan saytın kataloqu işləyir, admin/statistika isə demo rejimdə qalır.
+/* NOVA PARFUM — mağaza əlaqə məlumatları */
 window.NOVA_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
-  WHATSAPP_NUMBER: "994771756163"
+  whatsappNumber: "994771756163",
+  storeName: "NOVA PARFUM",
+  currency: "AZN"
 };
